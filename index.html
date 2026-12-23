@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>読み筋 棋譜検討室｜将棋AIアシストシステム</title>
+  <meta name="description" content="将棋AIの読み筋を盤面とツリーで確認する無料の棋譜検討アプリ。ダウンロード、使い方、評価調査のご案内。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="読み筋 棋譜検討室｜将棋AIアシストシステム">
+  <meta property="og:description" content="AIが選んだ一手の狙いを、本線と分岐でたどる棋譜検討アプリ。">
+  <meta property="og:url" content="https://kikkawa-chomu.github.io/shogi-ai-assist-site/">
+  <meta property="og:image" content="https://kikkawa-chomu.github.io/shogi-ai-assist-site/assets/reading-tree.png">
+  <meta property="og:image:alt" content="読み筋 棋譜検討室の盤面と読み筋ツリー">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-emblem" aria-hidden="true">歩</span>
+        <span class="brand-text"><span class="brand-title">読み筋 棋譜検討室</span><span class="brand-sub">電気通信大学 伊藤毅志研究室</span></span>
+      </a>
+      <nav class="header-nav" aria-label="ページ内ナビゲーション">
+        <a href="#steps">参加手順</a>
+        <a href="#survey">アンケート</a>
+        <a href="#download" class="nav-cta">ダウンロード</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>AIの一手の狙いを、<br>読み筋でたどる。</h1>
+          <p class="hero-lead">「読み筋 棋譜検討室」は、将棋の対局を振り返るための無料アプリです。自分の棋譜を開き、AIが選んだ一手の先を、盤面と分岐ツリーで確かめられます。</p>
+          <div class="hero-actions">
+            <a href="#download" class="btn btn-primary btn-lg">ダウンロード案内</a>
+            <a href="assets/quick-start.pdf" class="btn btn-outline btn-lg">はじめに（PDF・2ページ）</a>
+          </div>
+          <p class="device-note">パソコン用アプリです。スマートフォンからは案内を閲覧できます。</p>
+        </div>
+        <figure class="site-figure">
+          <div class="visual-frame"><div class="visual-frame-body has-image">
+            <a href="assets/reading-tree.png"><img src="assets/reading-tree.png" width="1450" height="1000" alt="左に将棋盤、右に読み筋の棋譜と分岐候補、下に読み筋ツリーを表示した実際の画面"></a>
+          </div></div>
+          <figcaption>Windows版 v0.2.8 の読み筋画面。画像を選ぶと拡大できます。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-head"><h2>ダウンロード</h2><p>配布ファイルはGitHub Releasesに掲載します。</p></div>
+        <div class="download-grid">
+          <article class="dl-card">
+            <h3>Windows</h3>
+            <p>v0.2.8 · 約408 MB。ZIPにインストーラーと説明資料を収録。</p>
+            <p>64ビットWindows、AVX2対応CPU、Microsoft Edge WebView2が必要です。</p>
+            <a class="btn btn-primary btn-full" data-download="windows" hidden>Windows版をダウンロード</a>
+            <p class="release-status" data-download-status="windows">GitHub Releasesへの掲載準備中です。</p>
+          </article>
+          <article class="dl-card">
+            <h3>Mac</h3>
+            <p>Apple Silicon向け。完成版の実機確認が済み次第、配布先をご案内します。</p>
+            <a class="btn btn-primary btn-full" data-download="mac" hidden>Mac版をダウンロード</a>
+            <p class="release-status" data-download-status="mac">配布準備中です。</p>
+          </article>
+        </div>
+        <p class="manual-link"><a href="assets/manual.pdf">操作マニュアル（PDF）</a>でインストール、棋譜の読み込み、評価・保存の方法を確認できます。</p>
+      </div>
+    </section>
+
+    <section id="steps" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>評価調査に参加する</h2>
+          <p>本線が終わる位置と、自動分岐が示される位置について、青方式・オレンジ方式を比べます。調査への参加は任意です。</p>
+        </div>
+        <ol class="steps-grid steps-list">
+          <li class="step-card"><h3>棋譜を2対局用意</h3><p>平手で自分が指した対局から、各対局で2局面ずつ選びます。</p></li>
+          <li class="step-card"><h3>同じ最善手から両方式を比較</h3><p>最初の方式は自由です。局面ごとに先に見る方式を交互に変えます。</p></li>
+          <li class="step-card"><h3>4項目を評価してJSONを保存</h3><p>読み筋全体・打ち切り・分岐・指し手を評価します。4局面×2方式で計8件を保存します。</p></li>
+          <li class="step-card"><h3>フォームで8件を提出</h3><p>対応する欄に各1件を添付し、両方式への評価・感想を回答します。</p></li>
+        </ol>
+        <figure class="site-figure rating-figure">
+          <a href="assets/rating.png"><img src="assets/rating.png" width="1450" height="1000" loading="lazy" alt="読み筋の4項目の評価欄と、気になった指し手を複数選ぶ欄"></a>
+          <figcaption>アプリ内の評価画面。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="survey" class="section">
+      <div class="container">
+        <div class="survey-card">
+          <div class="survey-content">
+            <h2>評価アンケート</h2>
+            <p data-survey-status>回答受付の準備中です。</p>
+            <div data-survey-details hidden>
+              <p>締切は <time datetime="2027-01-10T23:59:00+09:00">2027年1月10日 23:59（日本時間）</time>です。提出を完了した方にAmazonギフト券500円分をお送りします。</p>
+              <p>Googleアカウントでのログインが必要です。回答はお一人1回です。</p>
+              <a class="btn btn-crimson" data-survey-link>アンケートに回答する</a>
+            </div>
+          </div>
+          <div>
+            <h3>提出するデータ</h3>
+            <p>棋譜の解析はパソコン上で行います。研究用データは、フォームでご自身が提出した回答とJSONを利用します。JSONには元の対局の全着手、読み筋、評価が入り、メモが含まれる場合があります。</p>
+            <p>謝礼用メールアドレスは送付・送付管理に使います。分析用データとは分けて扱います。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">読み筋 棋譜検討室</p>
+        <p class="footer-lab">電気通信大学 伊藤毅志研究室</p>
+        <p class="footer-contact">お問い合わせ　<a href="mailto:itolab_shogi_ex@googlegroups.com">itolab_shogi_ex@googlegroups.com</a></p>
+      </div>
+      <p><a href="#top">ページの先頭へ</a></p>
+    </div>
+  </footer>
+</body>
+</html>
