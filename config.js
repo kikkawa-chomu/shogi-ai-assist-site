@@ -1,7 +1,7 @@
 // URL は公開状態を確認してから設定する。
 window.SITE_CONFIG = {
   downloads: {
-    windows: null,
+    windows: 'https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/ShogiPV-Windows-v0.2.8.zip',
     mac: null,
   },
   survey: {
