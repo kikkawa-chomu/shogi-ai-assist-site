@@ -1,95 +1,1314 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>読み筋 棋譜検討室｜将棋AIアシストシステム</title>
-  <meta name="description" content="将棋AIの読み筋を盤面とツリーで確認する無料の棋譜検討アプリ。ダウンロード、使い方、評価調査のご案内。">
+  <title>将棋AIアシストシステム｜読み筋 棋譜検討室</title>
+  <meta name="description" content="「読み筋 棋譜検討室」は、将棋AIが選んだ一手の狙いを、本線と分岐で確かめられる無料アプリです。Windows版の配布と評価調査の参加方法をご案内します。">
+  <link rel="canonical" href="https://kikkawa-chomu.github.io/shogi-ai-assist-site/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="読み筋 棋譜検討室｜将棋AIアシストシステム">
-  <meta property="og:description" content="AIが選んだ一手の狙いを、本線と分岐でたどる棋譜検討アプリ。">
+  <meta property="og:title" content="将棋AIアシストシステム｜読み筋 棋譜検討室">
+  <meta property="og:description" content="「読み筋 棋譜検討室」は、将棋AIが選んだ一手の狙いを、本線と分岐で確かめられる無料アプリです。Windows版の配布と評価調査の参加方法をご案内します。">
   <meta property="og:url" content="https://kikkawa-chomu.github.io/shogi-ai-assist-site/">
   <meta property="og:image" content="https://kikkawa-chomu.github.io/shogi-ai-assist-site/assets/reading-tree.png">
   <meta property="og:image:alt" content="読み筋 棋譜検討室の盤面と読み筋ツリー">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="styles.css">
-  <script src="config.js" defer></script>
-  <script src="app.js" defer></script>
+  <style>
+/* ==========================================================================
+   将棋AIアシストシステム 実験配布ページ スタイルシート
+   カラーパレット：和紙・盤面を思わせるオフホワイト × 墨色ネイビー × 藍色 / えんじ色
+   ========================================================================== */
+
+:root {
+  --bg-page: #f9f8f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-indigo-soft: #eef3f9;
+  --bg-crimson-soft: #faf1f1;
+
+  --text-main: #1e293b;
+  --text-sub: #475569;
+  --text-muted: #64748b;
+
+  --accent-indigo: #1e4b85;
+  --accent-indigo-hover: #163a68;
+  --accent-crimson: #9b2c2c;
+  --accent-crimson-hover: #7f2222;
+  --accent-gold: #9a6b2f;
+
+  --border-color: #e2dfd6;
+  --border-strong: #cfc9bc;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.04);
+  --shadow-md: 0 10px 28px rgba(30, 41, 59, 0.07);
+  --shadow-cta: 0 6px 18px rgba(30, 75, 133, 0.22);
+  --shadow-cta-crimson: 0 6px 18px rgba(155, 44, 44, 0.2);
+
+  --container-max: 1080px;
+  --header-h: 68px;
+
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "Yu Gothic UI", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 20px);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--accent-indigo);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent-indigo-hover);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(249, 248, 245, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  height: var(--header-h);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-main);
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  color: var(--accent-indigo);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-nav a {
+  text-decoration: none;
+  color: var(--text-sub);
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.header-nav a:hover {
+  color: var(--accent-indigo);
+}
+
+.header-nav .nav-cta {
+  padding: 8px 16px;
+  background: var(--accent-indigo);
+  color: #fff;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.header-nav .nav-cta:hover {
+  background: var(--accent-indigo-hover);
+  color: #fff;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    transform 0.12s ease, box-shadow 0.18s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--accent-indigo);
+  color: #fff;
+  box-shadow: var(--shadow-cta);
+}
+
+.btn-primary:hover {
+  background: var(--accent-indigo-hover);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(30, 75, 133, 0.28);
+}
+
+.btn-crimson {
+  background: var(--accent-crimson);
+  color: #fff;
+  box-shadow: var(--shadow-cta-crimson);
+}
+
+.btn-crimson:hover {
+  background: var(--accent-crimson-hover);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(155, 44, 44, 0.26);
+}
+
+.btn-outline {
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-indigo);
+  color: var(--accent-indigo);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-sub);
+  border: 1px dashed var(--border-strong);
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent-indigo);
+  color: var(--accent-indigo);
+  background: var(--bg-indigo-soft);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-lg {
+  padding: 15px 28px;
+  font-size: 1rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 56px 0 64px;
+  border-bottom: 1px solid var(--border-color);
+  background:
+    radial-gradient(circle at 85% 12%, rgba(30, 75, 133, 0.06), transparent 45%),
+    radial-gradient(circle at 12% 88%, rgba(154, 107, 47, 0.05), transparent 40%),
+    var(--bg-page);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--bg-indigo-soft);
+  color: var(--accent-indigo);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-indigo);
+}
+
+.hero h1 {
+  margin: 0 0 18px;
+  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--text-main);
+}
+
+.hero-lead {
+  margin: 0 0 22px;
+  font-size: 1rem;
+  color: var(--text-sub);
+}
+
+.meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.pill-deadline {
+  border-color: #e4c2c2;
+  background: var(--bg-crimson-soft);
+  color: var(--accent-crimson);
+  font-weight: 700;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mobile-helper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Visual preview frame / screenshot placeholder */
+.visual-frame {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.visual-frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.window-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #cfc9bc;
+}
+
+.window-label {
+  margin-left: 6px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.visual-frame-body {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(145deg, #f3f0e8 0%, #eae5d9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.visual-frame-body.has-image {
+  padding: 0;
+  background: #1e293b;
+}
+
+.visual-frame-body img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.mock-caption {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 68px 0;
+}
+
+.section-alt {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 40px;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-indigo);
+  margin-bottom: 6px;
+}
+
+.section-head h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  line-height: 1.35;
+}
+
+.section-head p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-sub);
+}
+
+/* ---------- Steps ---------- */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.step-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 22px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-indigo);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.step-num.crimson {
+  background: var(--accent-crimson);
+}
+
+.step-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.step-time {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-indigo);
+  margin-bottom: 8px;
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-sub);
+}
+
+.free-use-banner {
+  margin-top: 22px;
+  padding: 16px 20px;
+  background: var(--bg-indigo-soft);
+  border: 1px solid #d5e0ee;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  color: var(--text-main);
+  text-align: center;
+}
+
+.free-use-banner strong {
+  color: var(--accent-indigo);
+}
+
+/* ---------- Features ---------- */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.feature-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-thumb {
+  aspect-ratio: 16 / 10;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.feature-thumb.has-image {
+  padding: 0;
+}
+
+.feature-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.feature-thumb svg {
+  width: 34px;
+  height: 34px;
+  color: var(--accent-indigo);
+  opacity: 0.75;
+}
+
+.feature-body {
+  padding: 20px;
+}
+
+.feature-body h3 {
+  margin: 0 0 8px;
+  font-size: 1.03rem;
+}
+
+.feature-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-sub);
+}
+
+/* ---------- Download ---------- */
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-bottom: 32px;
+}
+
+.dl-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 28px 26px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.dl-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.dl-os {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dl-os svg {
+  width: 26px;
+  height: 26px;
+  color: var(--accent-indigo);
+  flex-shrink: 0;
+}
+
+.dl-os h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.dl-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--text-sub);
+}
+
+.dl-meta {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  background: var(--bg-page);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  color: var(--text-sub);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dl-note {
+  margin: 0 0 20px;
+  font-size: 0.86rem;
+  color: var(--text-sub);
+  flex-grow: 1;
+}
+
+/* Spec table */
+.spec-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px 26px;
+  margin-bottom: 24px;
+}
+
+.spec-box h3 {
+  margin: 0 0 16px;
+  font-size: 1.08rem;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.spec-table-wrap h4 {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  color: var(--accent-indigo);
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  vertical-align: top;
+}
+
+.spec-table th {
+  width: 96px;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Security guide */
+.warning-guide {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+}
+
+.warning-guide h3 {
+  margin: 0 0 8px;
+  font-size: 1.03rem;
+}
+
+.warning-guide > p {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--text-sub);
+}
+
+.warning-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tab-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  color: var(--text-sub);
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--text-main);
+  color: #fff;
+  border-color: var(--text-main);
+}
+
+.tab-panel {
+  display: none;
+  font-size: 0.87rem;
+  color: var(--text-sub);
+  background: var(--bg-page);
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.tab-panel ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.tab-panel li {
+  margin-bottom: 4px;
+}
+
+/* ---------- Privacy / Trust ---------- */
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.trust-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 22px 20px;
+}
+
+.trust-card svg {
+  width: 26px;
+  height: 26px;
+  color: var(--accent-indigo);
+  margin-bottom: 10px;
+}
+
+.trust-card h3 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+}
+
+.trust-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-sub);
+}
+
+/* ---------- Survey ---------- */
+.survey-card {
+  background: var(--bg-surface);
+  border: 1.5px solid #e4c2c2;
+  border-radius: var(--radius-lg);
+  padding: 36px 34px;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.survey-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-crimson);
+  background: var(--bg-crimson-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.survey-content h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.35rem, 2.3vw, 1.7rem);
+  line-height: 1.35;
+}
+
+.survey-content p {
+  margin: 0 0 16px;
+  font-size: 0.93rem;
+  color: var(--text-sub);
+}
+
+.survey-checklist {
+  margin: 0 0 22px;
+  padding: 12px 16px 12px 32px;
+  background: var(--bg-crimson-soft);
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+
+.survey-checklist li {
+  margin-bottom: 4px;
+}
+
+.survey-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.qr-box {
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: center;
+}
+
+.qr-frame {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 12px;
+  background: #fff;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  gap: 6px;
+}
+
+.qr-frame.has-image {
+  border-style: solid;
+  border-color: var(--border-color);
+  padding: 8px;
+}
+
+.qr-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.qr-caption {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-sub);
+  line-height: 1.45;
+}
+
+/* ---------- FAQ ---------- */
+.faq-list {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.faq-item summary {
+  list-style: none;
+  padding: 16px 20px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  color: var(--accent-indigo);
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-answer {
+  padding: 0 20px 18px;
+  font-size: 0.9rem;
+  color: var(--text-sub);
+}
+
+.faq-answer p {
+  margin: 0;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--text-main);
+  color: #e2e8f0;
+  padding: 44px 0 36px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.footer-title {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer-lab {
+  margin: 0 0 4px;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+.footer-contact {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.footer-contact a {
+  color: #93c5fd;
+}
+
+.footer-meta {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  text-align: right;
+}
+
+.footer-meta a {
+  color: #cbd5e1;
+}
+
+.footer-bottom {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.78rem;
+  color: #94a3b8;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--text-main);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 200;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .features-grid,
+  .trust-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .download-grid,
+  .spec-grid,
+  .survey-card {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-meta {
+    text-align: left;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-nav a:not(.nav-cta) {
+    display: none;
+  }
+
+  .hero {
+    padding: 36px 0 44px;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .survey-card {
+    padding: 24px 20px;
+  }
+
+  .hero-actions .btn,
+  .survey-actions .btn {
+    width: 100%;
+  }
+
+  
+
+  
+}
+
+
+:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 3px; }
+.hero-grid > *, .features-grid > *, .survey-card > * { min-width: 0; }
+.visual-frame-body { height: auto; aspect-ratio: auto; }
+.visual-frame-body.has-image { background: var(--bg-subtle); }
+.visual-frame-body img, .feature-thumb img { object-fit: contain; }
+.visual-frame-body img { height: auto; }
+.feature-thumb:focus-visible, .visual-frame-body:focus-visible { outline-offset: -4px; }
+.guide-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.dl-meta { overflow-wrap: anywhere; }
+.survey-summary { background: var(--bg-crimson-soft); border-radius: var(--radius-md); padding: 20px; }
+.survey-summary p { margin: 6px 0 0; }
+@media (max-width: 380px) {
+  .brand-mark { width: 26px; height: 26px; }
+  .brand-title { font-size: 0.86rem; }
+  .brand-sub { font-size: 0.65rem; }
+  .header-inner { gap: 8px; }
+  .header-nav .nav-cta { padding-inline: 10px; font-size: 0.78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
 </head>
 <body>
+  <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">
-        <span class="brand-emblem" aria-hidden="true">歩</span>
-        <span class="brand-text"><span class="brand-title">読み筋 棋譜検討室</span><span class="brand-sub">電気通信大学 伊藤毅志研究室</span></span>
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path
+            d="M18 3L29 8.5L32 31H4L7 8.5L18 3Z"
+            fill="currentColor"
+            fill-opacity="0.1"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <text
+            x="18"
+            y="24"
+            text-anchor="middle"
+            fill="currentColor"
+            font-size="14"
+            font-weight="700"
+            font-family="sans-serif"
+          >将</text>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">将棋AIアシストシステム</span>
+          <span class="brand-sub">電気通信大学 伊藤毅志研究室</span>
+        </span>
       </a>
+
       <nav class="header-nav" aria-label="ページ内ナビゲーション">
         <a href="#steps">参加手順</a>
+        <a href="#features">特徴</a>
+        <a href="#privacy">データの扱い</a>
         <a href="#survey">アンケート</a>
         <a href="#download" class="nav-cta">ダウンロード</a>
       </nav>
     </div>
   </header>
 
+  
   <main id="top">
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <h1>AIの一手の狙いを、<br>読み筋でたどる。</h1>
-          <p class="hero-lead">「読み筋 棋譜検討室」は、将棋の対局を振り返るための無料アプリです。自分の棋譜を開き、AIが選んだ一手の先を、盤面と分岐ツリーで確かめられます。</p>
-          <div class="hero-actions">
-            <a href="#download" class="btn btn-primary btn-lg">ダウンロード案内</a>
-            <a href="assets/quick-start.pdf" class="btn btn-outline btn-lg">はじめに（PDF・2ページ）</a>
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>無料の棋譜検討アプリ</div>
+          <h1>将棋AIが示す読み筋を、<br>もっとわかりやすく。</h1>
+          <p class="hero-lead">「読み筋 棋譜検討室」は、棋譜を読み込んで、将棋AIが選んだ一手の狙いをその後の手や分岐から確かめられるデスクトップアプリです。評価アンケートでは、青方式とオレンジ方式の読み筋を比べ、どこで終わると自然か、どこで別の手を見たいかをお聞きします。</p>
+          <div class="meta-pills">
+            <span class="pill">アプリは登録不要</span>
+            <span class="pill">Windows版 配布中</span>
           </div>
-          <p class="device-note">パソコン用アプリです。スマートフォンからは案内を閲覧できます。</p>
+          <div class="hero-actions">
+            <a href="#download" class="btn btn-primary btn-lg">アプリをダウンロード</a>
+            <a href="#steps" class="btn btn-outline btn-lg">評価への参加手順を見る</a>
+          </div>
+          <div class="mobile-helper">アプリはパソコン用です。スマートフォンからはこのページのURLをパソコンに共有してください。</div>
         </div>
-        <figure class="site-figure">
-          <div class="visual-frame"><div class="visual-frame-body has-image">
-            <a href="assets/reading-tree.png"><img src="assets/reading-tree.png" width="1450" height="1000" alt="左に将棋盤、右に読み筋の棋譜と分岐候補、下に読み筋ツリーを表示した実際の画面"></a>
-          </div></div>
-          <figcaption>Windows版 v0.2.8 の読み筋画面。画像を選ぶと拡大できます。</figcaption>
-        </figure>
+        <div>
+          <div class="visual-frame">
+            <div class="visual-frame-bar" aria-hidden="true">
+              <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
+              <span class="window-label">読み筋 棋譜検討室 v0.2.8</span>
+            </div>
+            <a href="assets/reading-tree.png" class="visual-frame-body has-image">
+              <img src="assets/reading-tree.png" alt="読み筋画面を拡大する。左に盤面、右に指し手と分岐候補、下に読み筋ツリーを表示">
+            </a>
+          </div>
+          <p class="mock-caption">画像を選ぶと読み筋画面を拡大できます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="steps" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>評価への参加手順</h2>
+          <p>将棋のルールがわかり、ご自身が平手で指した棋譜を2対局分用意できる方が対象です。棋力・年齢は問いません。</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>アプリと棋譜を用意する</h3>
+            <p>ZIPを展開してアプリを起動し、ご自身が平手で指した棋譜を2対局分用意します。</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>各対局から2局面を選ぶ</h3>
+            <p>各局面で「最善手の狙いを見る」を選び、同じ局面・同じ最善手から青方式とオレンジ方式を1回ずつ表示します。最初の方式は自由に選び、次の局面から先に見る方式を交互に変えます。</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>読み筋を評価して保存する</h3>
+            <p>本線と分岐を見て、アプリ内で4項目を評価します。2対局×各2局面×2方式で、読み筋ごとにJSONを1件、計8件保存します。</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num crimson" aria-hidden="true">4</span>
+            <h3>アンケートに回答する</h3>
+            <p>Googleフォームで方式ごとの感想や全体の比較を回答し、評価済みのJSONを8件添付します。回答はお一人1回です。</p>
+          </article>
+        </div>
+        <div class="guide-links">
+          <a class="btn btn-primary" href="assets/quick-start.pdf">はじめに・評価アンケートのご案内（PDF）</a>
+          <a class="btn btn-outline" href="assets/manual.pdf">詳しい操作マニュアル（PDF）</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-head"><h2>アプリでできること</h2></div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <a class="feature-thumb has-image" href="assets/reading-tree.png"><img src="assets/reading-tree.png" loading="lazy" alt="盤面と読み筋ツリーの画面を拡大する"></a>
+            <div class="feature-body"><h3>読み筋をツリーで見る</h3><p>盤面を動かしながら、本線の続きや、途中で別の手を指した場合の分岐を確認できます。</p></div>
+          </article>
+          <article class="feature-card">
+            <a class="feature-thumb has-image" href="assets/rating.png"><img src="assets/rating.png" loading="lazy" alt="4つの評価項目が並んだ入力画面を拡大する"></a>
+            <div class="feature-body"><h3>読み筋をその場で評価する</h3><p>読み筋全体、打ち切り位置、分岐箇所、指し手自体をそれぞれ5段階で評価します。気になった手は複数選んで記録できます。</p></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-thumb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
+              <a class="btn btn-outline" href="assets/manual.pdf">保存手順を見る（PDF）</a>
+            </div>
+            <div class="feature-body"><h3>評価した読み筋を保存する</h3><p>評価の入力後、元の棋譜・読み筋・評価をまとめて1件のJSONファイルに書き出せます。</p></div>
+          </article>
+        </div>
       </div>
     </section>
 
     <section id="download" class="section">
       <div class="container">
-        <div class="section-head"><h2>ダウンロード</h2><p>配布ファイルはGitHub Releasesに掲載します。</p></div>
+        <div class="section-head"><h2>ダウンロード・動作環境</h2><p>配布版 <strong>v0.2.8</strong></p></div>
         <div class="download-grid">
           <article class="dl-card">
-            <h3>Windows</h3>
-            <p>v0.2.8 · 約408 MB。ZIPにインストーラーと説明資料を収録。</p>
-            <p>64ビットWindows、AVX2対応CPU、Microsoft Edge WebView2が必要です。</p>
-            <a class="btn btn-primary btn-full" data-download="windows" href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/ShogiPV-Windows-v0.2.8.zip">Windows版をダウンロード</a>
-            <p class="release-status" data-download-status="windows" hidden>GitHub Releasesで公開中です。</p>
+            <div class="dl-card-head"><div class="dl-os"><h3>Windows版</h3></div><span class="dl-badge">ZIP形式</span></div>
+            <ul class="dl-meta">
+              <li><strong>ShogiPV-Windows-v0.2.8.zip</strong>（約408 MB）</li>
+              <li>64ビットWindows、AVX2対応CPU、Microsoft Edge WebView2が必要です。</li>
+            </ul>
+            <p class="dl-note">ZIPを展開し、<code>ShogiPV-Setup-Windows-Trial.exe</code> を実行してください。説明資料も同梱しています。</p>
+            <a class="btn btn-primary btn-full btn-lg" href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/ShogiPV-Windows-v0.2.8.zip">Windows版（ZIP）をダウンロード</a>
+            <p class="dl-note"><a href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/tag/v0.2.8">Releaseの詳細を見る</a></p>
           </article>
           <article class="dl-card">
-            <h3>Mac</h3>
-            <p>Apple Silicon向け。完成版の実機確認が済み次第、配布先をご案内します。</p>
-            <a class="btn btn-primary btn-full" data-download="mac" hidden>Mac版をダウンロード</a>
-            <p class="release-status" data-download-status="mac">配布準備中です。</p>
+            <div class="dl-card-head"><div class="dl-os"><h3>Mac版</h3></div><span class="dl-badge">準備中</span></div>
+            <p class="dl-note">Apple Silicon搭載のMac向けに準備しています。</p>
           </article>
         </div>
-        <p class="manual-link"><a href="assets/manual.pdf">操作マニュアル（PDF）</a>でインストール、棋譜の読み込み、評価・保存の方法を確認できます。</p>
+        <div class="warning-guide">
+          <h3>インストールや起動で困ったとき</h3>
+          <p>インストール手順、初回起動時の警告、棋譜の読み込み方は<a href="assets/manual.pdf">操作マニュアル（PDF）</a>をご確認ください。</p>
+        </div>
       </div>
     </section>
 
-    <section id="steps" class="section section-alt">
+    <section id="privacy" class="section section-alt">
       <div class="container">
-        <div class="section-head">
-          <h2>評価調査に参加する</h2>
-          <p>本線が終わる位置と、自動分岐が示される位置について、青方式・オレンジ方式を比べます。調査への参加は任意です。</p>
+        <div class="section-head"><h2>データの扱い</h2></div>
+        <div class="trust-grid">
+          <article class="trust-card"><h3>棋譜の検討はパソコン上で</h3><p>読み筋の生成や評価は端末上で行い、アプリから棋譜や評価を自動で送信することはありません。</p></article>
+          <article class="trust-card"><h3>送るファイルはご自身で確認</h3><p>JSONには棋譜・読み筋・評価が含まれます。提出前に内容を確認し、研究に提供できる棋譜を使ってください。</p></article>
+          <article class="trust-card"><h3>メールアドレスは謝礼送付に使用</h3><p>フォームで入力いただく謝礼の送付先は、研究の分析用データと分けて管理します。</p></article>
         </div>
-        <ol class="steps-grid steps-list">
-          <li class="step-card"><h3>棋譜を2対局用意</h3><p>平手で自分が指した対局から、各対局で2局面ずつ選びます。</p></li>
-          <li class="step-card"><h3>同じ最善手から両方式を比較</h3><p>最初の方式は自由です。局面ごとに先に見る方式を交互に変えます。</p></li>
-          <li class="step-card"><h3>4項目を評価してJSONを保存</h3><p>読み筋全体・打ち切り・分岐・指し手を評価します。4局面×2方式で計8件を保存します。</p></li>
-          <li class="step-card"><h3>フォームで8件を提出</h3><p>対応する欄に各1件を添付し、両方式への評価・感想を回答します。</p></li>
-        </ol>
-        <figure class="site-figure rating-figure">
-          <a href="assets/rating.png"><img src="assets/rating.png" width="1450" height="1000" loading="lazy" alt="読み筋の4項目の評価欄と、気になった指し手を複数選ぶ欄"></a>
-          <figcaption>アプリ内の評価画面。</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -97,19 +1316,28 @@
       <div class="container">
         <div class="survey-card">
           <div class="survey-content">
-            <h2>評価アンケート</h2>
-            <p data-survey-status>回答受付の準備中です。</p>
-            <div data-survey-details hidden>
-              <p>締切は <time datetime="2027-01-10T23:59:00+09:00">2027年1月10日 23:59（日本時間）</time>です。提出を完了した方にAmazonギフト券500円分をお送りします。</p>
-              <p>Googleアカウントでのログインが必要です。回答はお一人1回です。</p>
-              <a class="btn btn-crimson" data-survey-link>アンケートに回答する</a>
-            </div>
+            <h2>評価アンケート（Googleフォーム）</h2>
+            <p>青方式とオレンジ方式を使った感想と、アプリで保存した評価済みのJSON計8件を提出します。参加は任意です。</p>
+            <ul class="survey-checklist">
+              <li>回答締切は<strong>2027年1月10日 23:59（日本時間）</strong>です。</li>
+              <li>回答を完了された方にAmazonギフト券500円分をお送りします。</li>
+            </ul>
           </div>
-          <div>
-            <h3>提出するデータ</h3>
-            <p>棋譜の解析はパソコン上で行います。研究用データは、フォームでご自身が提出した回答とJSONを利用します。JSONには元の対局の全着手、読み筋、評価が入り、メモが含まれる場合があります。</p>
-            <p>謝礼用メールアドレスは送付・送付管理に使います。分析用データとは分けて扱います。</p>
+          <div class="survey-summary">
+            <strong>回答受付は準備中です</strong>
+            <p>受付開始後に、ここに回答用リンクを掲載します。</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head"><h2>よくある質問</h2></div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>どの棋譜を使えますか？</summary><div class="faq-answer"><p>KIFとCSAの棋譜ファイルを読み込めます。評価調査には、ご自身が平手で指した2対局を使ってください。将棋クエスト・将棋ウォーズの棋譜を取り込む方法は操作マニュアルに掲載しています。</p></div></details>
+          <details class="faq-item"><summary>アンケートに回答しなくてもアプリを使えますか？</summary><div class="faq-answer"><p>アプリはアンケートへの参加にかかわらず、研究・検証目的でご利用いただけます。</p></div></details>
+          <details class="faq-item"><summary>なぜ同じ局面を2方式で見るのですか？</summary><div class="faq-answer"><p>同じ局面・同じ最善手から読み筋を表示すると、終わる位置や分岐箇所を比べやすくなるためです。</p></div></details>
         </div>
       </div>
     </section>
@@ -118,10 +1346,10 @@
     <div class="container footer-inner">
       <div>
         <p class="footer-title">読み筋 棋譜検討室</p>
-        <p class="footer-lab">電気通信大学 伊藤毅志研究室</p>
-        <p class="footer-contact">お問い合わせ　<a href="mailto:itolab_shogi_ex@googlegroups.com">itolab_shogi_ex@googlegroups.com</a></p>
+        <p class="footer-lab">電気通信大学 伊藤毅志研究室・吉川 泰生</p>
+        <p class="footer-contact">お問い合わせ <a href="mailto:itolab_shogi_ex@googlegroups.com">itolab_shogi_ex@googlegroups.com</a></p>
       </div>
-      <p><a href="#top">ページの先頭へ</a></p>
+      <div class="footer-meta"><p><a href="https://github.com/kikkawa-chomu/shogi-ai-assist-site">GitHub</a></p><p><a href="#top">ページの先頭へ戻る ↑</a></p></div>
     </div>
   </footer>
 </body>
