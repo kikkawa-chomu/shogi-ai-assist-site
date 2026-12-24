@@ -1347,9 +1347,65 @@ a:hover {
       <div class="container">
         <div class="section-head"><h2>よくある質問</h2></div>
         <div class="faq-list">
-          <details class="faq-item"><summary>どの棋譜を使えますか？</summary><div class="faq-answer"><p>KIFとCSAの棋譜ファイルを読み込めます。評価調査には、ご自身が平手で指した2対局を使ってください。将棋クエスト・将棋ウォーズの棋譜を取り込む方法は操作マニュアルに掲載しています。</p></div></details>
-          <details class="faq-item"><summary>アンケートに回答しなくてもアプリを使えますか？</summary><div class="faq-answer"><p>アプリはアンケートへの参加にかかわらず、研究・検証目的でご利用いただけます。</p></div></details>
-          <details class="faq-item"><summary>なぜ同じ局面を2方式で見るのですか？</summary><div class="faq-answer"><p>同じ局面・同じ最善手から読み筋を表示すると、終わる位置や分岐箇所を比べやすくなるためです。</p></div></details>
+          <details class="faq-item">
+            <summary>ZIPをダウンロードしたあと、どのファイルを開けばいいですか？</summary>
+            <div class="faq-answer">
+              <p>Windowsでは、ZIPを展開して <code>ShogiPV-Setup-Windows-Trial.exe</code> を実行してください。Macでは、ZIPを展開し、同梱の案内に沿って <code>ShogiPV.app</code> を開いてください。起動時に警告が出た場合は、<a href="assets/manual.pdf">操作マニュアル（PDF）</a>をご確認ください。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>どの棋譜を使えますか？</summary>
+            <div class="faq-answer">
+              <p>KIF・CSAの棋譜ファイルを取り込めます。アンケートに回答する方は、ご自身が平手で指した棋譜を2対局分ご用意ください。</p>
+              <ol>
+                <li>将棋クエストでは対局メニューの「棋譜を送る」から棋譜テキストを取得します。将棋ウォーズでは対局画面上部の書類マークを押してコピーします。</li>
+                <li>取得した棋譜テキストをパソコンに移し、アプリで「棋譜を開く」→「テキストから」を選びます。</li>
+                <li>棋譜の全文を貼り付け、「棋譜を読み込む」を押します。ファイルで受け取った場合は、「ファイルから」を選んで開けます。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>アンケートに回答しなくてもアプリを使えますか？</summary>
+            <div class="faq-answer">
+              <p>はい。アンケートに回答しない方も、回答済みの方も、研究・検証目的の範囲で自由にお使いいただけます。検討する対局数や局面数、方式を使う順番は自由です。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>アンケートに回答するには、どの局面で何回読み筋を出せばいいですか？</summary>
+            <div class="faq-answer">
+              <p>ご自身が平手で指した2対局から、気になる局面を2つずつ選んでください。各局面で「最善手の狙いを見る」を使い、同じ局面・同じ最善手から青方式とオレンジ方式を1回ずつ表示します。計8つの読み筋をアプリで評価し、1件ずつJSONを保存してください。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>アンケートに回答する場合、青方式とオレンジ方式はどちらから見ればいいですか？</summary>
+            <div class="faq-answer">
+              <p>最初の局面は、どちらの方式から見ても構いません。次の局面では、前の局面で後に見た方式から始めてください。たとえば、最初の局面が「青→オレンジ」なら、次は「オレンジ→青」です。以降も先に見る方式を局面ごとに交互に変えてください。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>なぜ同じ局面を2方式で見るのですか？</summary>
+            <div class="faq-answer">
+              <p>アンケートで両方式を比べるときに、同じ局面・同じ最善手から読み筋を表示すると、終わる位置や分岐箇所の違いを比べやすくなるためです。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>「読み筋を計算中…」と表示されたままです。どうすればいいですか？</summary>
+            <div class="faq-answer">
+              <p>読み筋の生成時間は局面やお使いのパソコンによって変わります。計算中の表示が出ている間はお待ちください。別の局面を先に検討したい場合は、読み筋画面を閉じると計算を中止できます。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>JSONの保存ボタンが押せません。どうすればいいですか？</summary>
+            <div class="faq-answer">
+              <p>「この読み筋を評価する」を開き、読み筋全体・本線の終わり方・分岐の位置・指し手そのものの4項目を評価してください。「評価を保存」を押すと、JSONを書き出せます。気になった手の選択は任意です。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>アンケートには元の棋譜ファイルも添付しますか？</summary>
+            <div class="faq-answer">
+              <p>添付するのは、アプリで保存した評価済みJSONの8ファイルです。各JSONに元の棋譜、表示された読み筋、入力した評価が含まれます。提出前に、研究に提供できる内容か確認してください。</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
