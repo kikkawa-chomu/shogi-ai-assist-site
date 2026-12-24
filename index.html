@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>将棋AIアシストシステム｜読み筋 棋譜検討室</title>
-  <meta name="description" content="「読み筋 棋譜検討室」は、将棋AIが選んだ一手の狙いを、本線と分岐で確かめられる無料アプリです。Windows版の配布と評価調査の参加方法をご案内します。">
+  <meta name="description" content="「読み筋 棋譜検討室」は、将棋AIが選んだ一手の狙いを、本線と分岐で確かめられる無料アプリです。Windows版・Mac版の配布と評価調査の参加方法をご案内します。">
   <link rel="canonical" href="https://kikkawa-chomu.github.io/shogi-ai-assist-site/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="将棋AIアシストシステム｜読み筋 棋譜検討室">
-  <meta property="og:description" content="「読み筋 棋譜検討室」は、将棋AIが選んだ一手の狙いを、本線と分岐で確かめられる無料アプリです。Windows版の配布と評価調査の参加方法をご案内します。">
+  <meta property="og:description" content="「読み筋 棋譜検討室」は、将棋AIが選んだ一手の狙いを、本線と分岐で確かめられる無料アプリです。Windows版・Mac版の配布と評価調査の参加方法をご案内します。">
   <meta property="og:url" content="https://kikkawa-chomu.github.io/shogi-ai-assist-site/">
   <meta property="og:image" content="https://kikkawa-chomu.github.io/shogi-ai-assist-site/assets/reading-tree.png">
   <meta property="og:image:alt" content="読み筋 棋譜検討室の盤面と読み筋ツリー">
@@ -1194,7 +1194,7 @@ a:hover {
           <p class="hero-lead">「読み筋 棋譜検討室」は、棋譜を読み込んで、将棋AIが選んだ一手の狙いをその後の手や分岐から確かめられるデスクトップアプリです。評価アンケートでは、青方式とオレンジ方式の読み筋を比べ、どこで終わると自然か、どこで別の手を見たいかをお聞きします。</p>
           <div class="meta-pills">
             <span class="pill">アプリは登録不要</span>
-            <span class="pill">Windows版 配布中</span>
+            <span class="pill">Windows版・Mac版 配布中</span>
           </div>
           <div class="hero-actions">
             <a href="#download" class="btn btn-primary btn-lg">アプリをダウンロード</a>
@@ -1290,8 +1290,14 @@ a:hover {
             <p class="dl-note"><a href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/tag/v0.2.8">Releaseの詳細を見る</a></p>
           </article>
           <article class="dl-card">
-            <div class="dl-card-head"><div class="dl-os"><h3>Mac版</h3></div><span class="dl-badge">準備中</span></div>
-            <p class="dl-note">Apple Silicon搭載のMac向けに準備しています。</p>
+            <div class="dl-card-head"><div class="dl-os"><h3>Mac版</h3></div><span class="dl-badge">ZIP形式</span></div>
+            <ul class="dl-meta">
+              <li><strong>ShogiPV-v0.2.8-macOS-arm64.zip</strong>（約299 MB）</li>
+              <li>Apple Silicon搭載のMac向け。macOS 26.0を対象にビルドし、macOS 27.2.1で動作を確認しています。</li>
+            </ul>
+            <p class="dl-note">ZIPを展開し、同梱の案内に沿って <code>ShogiPV.app</code> を開いてください。</p>
+            <a class="btn btn-primary btn-full btn-lg" href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/ShogiPV-v0.2.8-macOS-arm64.zip" aria-describedby="mac-validation-status">Mac版（ZIP）をダウンロード</a>
+            <p class="dl-note" id="mac-validation-status"><strong>macOS 26系での動作と、ダウンロード後の初回起動は未確認です。</strong></p>
           </article>
         </div>
         <div class="warning-guide">
