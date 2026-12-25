@@ -1134,8 +1134,25 @@ a:hover {
 .feature-thumb:focus-visible, .visual-frame-body:focus-visible { outline-offset: -4px; }
 .guide-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .dl-meta { overflow-wrap: anywhere; }
-.survey-summary { background: var(--bg-crimson-soft); border-radius: var(--radius-md); padding: 20px; }
-.survey-summary p { margin: 6px 0 0; }
+.survey-promo {
+  background: var(--bg-crimson-soft);
+  border: 1px solid #e4c2c2;
+  border-inline-start: 5px solid var(--accent-crimson);
+  border-radius: var(--radius-md);
+  padding: clamp(16px, 3vw, 26px);
+  color: var(--text-main);
+}
+.hero-survey-promo { margin: 0 0 18px; }
+.survey-promo-title {
+  display: block;
+  color: var(--accent-crimson);
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+a.survey-promo-title:hover { color: var(--accent-crimson-hover); }
+.survey-promo p { margin: 8px 0 0; font-size: 1rem; }
+.survey-promo strong { color: var(--accent-crimson); font-size: 1.12em; }
 @media (max-width: 380px) {
   .brand-mark { width: 26px; height: 26px; }
   .brand-title { font-size: 0.86rem; }
@@ -1205,7 +1222,10 @@ a:hover {
             <a href="#download" class="btn btn-primary btn-lg">アプリをダウンロード</a>
             <a href="#steps" class="btn btn-outline btn-lg">使い方を見る</a>
           </div>
-          <p class="hero-lead"><a href="#survey">公開記念アンケート</a>に1月14日までに回答いただいた方に、先着30名までAmazonギフト券500円分をお送りします。</p>
+          <div class="survey-promo hero-survey-promo">
+            <a class="survey-promo-title" href="#survey">公開記念アンケート</a>
+            <p><strong>1月14日まで</strong>に回答いただいた方に、<strong>先着30名</strong>まで<strong>Amazonギフト券500円分</strong>をお送りします。</p>
+          </div>
           <div class="mobile-helper">アプリはパソコン用です。スマートフォンからはこのページのURLをパソコンに共有してください。</div>
         </div>
         <div>
@@ -1329,9 +1349,9 @@ a:hover {
             </div>
             <p style="margin: 16px 0 0">アプリへのご意見やお気づきの点は、<a href="mailto:itolab_shogi_ex@googlegroups.com">メール</a>でもお寄せください。</p>
           </div>
-          <div class="survey-summary">
-            <strong>公開記念アンケート</strong>
-            <p>2027年1月14日23:59（日本時間）までに回答を完了された方に、先着30名までAmazonギフト券500円分をお送りします。</p>
+          <div class="survey-promo">
+            <span class="survey-promo-title">公開記念アンケート</span>
+            <p><strong>2027年1月14日23:59</strong>（日本時間）までに回答を完了された方に、<strong>先着30名</strong>まで<strong>Amazonギフト券500円分</strong>をお送りします。</p>
           </div>
         </div>
       </div>
