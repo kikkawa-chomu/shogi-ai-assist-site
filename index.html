@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>将棋AIアシストシステム｜読み筋 棋譜検討室</title>
-  <meta name="description" content="「読み筋 棋譜検討室」は、将棋AIが選んだ一手の狙いを、本線と分岐で確かめられる無料アプリです。Windows版・Mac版の配布と評価調査の参加方法をご案内します。">
+  <meta name="description" content="「読み筋 棋譜検討室」は、将棋AIが選んだ一手の狙いを、本線と分岐で確かめられる無料アプリです。Windows・Mac版を無料でダウンロードできます。">
   <link rel="canonical" href="https://kikkawa-chomu.github.io/shogi-ai-assist-site/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="将棋AIアシストシステム｜読み筋 棋譜検討室">
-  <meta property="og:description" content="「読み筋 棋譜検討室」は、将棋AIが選んだ一手の狙いを、本線と分岐で確かめられる無料アプリです。Windows版・Mac版の配布と評価調査の参加方法をご案内します。">
+  <meta property="og:description" content="「読み筋 棋譜検討室」は、将棋AIが選んだ一手の狙いを、本線と分岐で確かめられる無料アプリです。Windows・Mac版を無料でダウンロードできます。">
   <meta property="og:url" content="https://kikkawa-chomu.github.io/shogi-ai-assist-site/">
   <meta property="og:image" content="https://kikkawa-chomu.github.io/shogi-ai-assist-site/assets/reading-tree.png">
   <meta property="og:image:alt" content="読み筋 棋譜検討室の盤面と読み筋ツリー">
@@ -1180,7 +1180,7 @@ a:hover {
       </a>
 
       <nav class="header-nav" aria-label="ページ内ナビゲーション">
-        <a href="#steps">参加手順</a>
+        <a href="#steps">使い方</a>
         <a href="#features">特徴</a>
         <a href="#privacy">データの扱い</a>
         <a href="#survey">アンケート</a>
@@ -1195,16 +1195,17 @@ a:hover {
       <div class="container hero-grid">
         <div>
           <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>無料の棋譜検討アプリ</div>
-          <h1>将棋AIが示す読み筋を、<br>もっとわかりやすく。</h1>
-          <p class="hero-lead">「読み筋 棋譜検討室」は、棋譜を読み込んで、将棋AIが選んだ一手の狙いをその後の手や分岐から確かめられるデスクトップアプリです。評価アンケートでは、青方式とオレンジ方式の読み筋を比べ、どこで終わると自然か、どこで別の手を見たいかをお聞きします。</p>
+          <h1>将棋AIが選んだ一手の狙いを、<br>読み筋で確かめよう。</h1>
+          <p class="hero-lead">「読み筋 棋譜検討室」は、自分の棋譜を読み込み、AIが選んだ一手の狙いを、その後の指し手や別の展開から確かめられる新しいアプリです。気になった局面から、ご自身のペースで対局を振り返ってみませんか。</p>
           <div class="meta-pills">
             <span class="pill">アプリは登録不要</span>
             <span class="pill">Windows版・Mac版 配布中</span>
           </div>
           <div class="hero-actions">
             <a href="#download" class="btn btn-primary btn-lg">アプリをダウンロード</a>
-            <a href="#steps" class="btn btn-outline btn-lg">評価への参加手順を見る</a>
+            <a href="#steps" class="btn btn-outline btn-lg">使い方を見る</a>
           </div>
+          <p class="hero-lead"><a href="#survey">公開記念アンケート</a>に1月14日までに回答いただいた方に、先着30名までAmazonギフト券500円分をお送りします。</p>
           <div class="mobile-helper">アプリはパソコン用です。スマートフォンからはこのページのURLをパソコンに共有してください。</div>
         </div>
         <div>
@@ -1218,64 +1219,6 @@ a:hover {
             </a>
           </div>
           <p class="mock-caption">画像を選ぶと読み筋画面を拡大できます。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="steps" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>評価への参加手順</h2>
-          <p>将棋のルールがわかり、ご自身が平手で指した棋譜を2対局分用意できる方が対象です。棋力・年齢は問いません。</p>
-        </div>
-        <div class="steps-grid">
-          <article class="step-card">
-            <span class="step-num" aria-hidden="true">1</span>
-            <h3>アプリと棋譜を用意する</h3>
-            <p>ZIPを展開してアプリを起動し、ご自身が平手で指した棋譜を2対局分用意します。</p>
-          </article>
-          <article class="step-card">
-            <span class="step-num" aria-hidden="true">2</span>
-            <h3>各対局から2局面を選ぶ</h3>
-            <p>各局面で「最善手の狙いを見る」を選び、同じ局面・同じ最善手から青方式とオレンジ方式を1回ずつ表示します。最初の方式は自由に選び、次の局面から先に見る方式を交互に変えます。</p>
-          </article>
-          <article class="step-card">
-            <span class="step-num" aria-hidden="true">3</span>
-            <h3>読み筋を評価して保存する</h3>
-            <p>本線と分岐を見て、アプリ内で4項目を評価します。2対局×各2局面×2方式で、読み筋ごとにJSONを1件、計8件保存します。</p>
-          </article>
-          <article class="step-card">
-            <span class="step-num crimson" aria-hidden="true">4</span>
-            <h3>アンケートに回答する</h3>
-            <p>Googleフォームで方式ごとの感想や全体の比較を回答し、評価済みのJSONを8件添付します。回答はお一人1回です。</p>
-          </article>
-        </div>
-        <div class="guide-links">
-          <a class="btn btn-primary" href="assets/quick-start.pdf">はじめに・評価アンケートのご案内（PDF）</a>
-          <a class="btn btn-outline" href="assets/manual.pdf">詳しい操作マニュアル（PDF）</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" class="section section-alt">
-      <div class="container">
-        <div class="section-head"><h2>アプリでできること</h2></div>
-        <div class="features-grid">
-          <article class="feature-card">
-            <a class="feature-thumb has-image" href="assets/reading-tree.png"><img src="assets/reading-tree.png" loading="lazy" alt="盤面と読み筋ツリーの画面を拡大する"></a>
-            <div class="feature-body"><h3>読み筋をツリーで見る</h3><p>盤面を動かしながら、本線の続きや、途中で別の手を指した場合の分岐を確認できます。</p></div>
-          </article>
-          <article class="feature-card">
-            <a class="feature-thumb has-image" href="assets/rating.png"><img src="assets/rating.png" loading="lazy" alt="4つの評価項目が並んだ入力画面を拡大する"></a>
-            <div class="feature-body"><h3>読み筋をその場で評価する</h3><p>読み筋全体、打ち切り位置、分岐箇所、指し手自体をそれぞれ5段階で評価します。気になった手は複数選んで記録できます。</p></div>
-          </article>
-          <article class="feature-card">
-            <div class="feature-thumb">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
-              <a class="btn btn-outline" href="assets/manual.pdf">保存手順を見る（PDF）</a>
-            </div>
-            <div class="feature-body"><h3>評価した読み筋を保存する</h3><p>評価の入力後、元の棋譜・読み筋・評価をまとめて1件のJSONファイルに書き出せます。</p></div>
-          </article>
         </div>
       </div>
     </section>
@@ -1308,7 +1251,56 @@ a:hover {
         </div>
         <div class="warning-guide">
           <h3>インストールや起動で困ったとき</h3>
-          <p>インストール手順、初回起動時の警告、棋譜の読み込み方は<a href="assets/manual.pdf">操作マニュアル（PDF）</a>をご確認ください。</p>
+          <p>インストール手順、初回起動時の警告、棋譜の読み込み方は<a href="assets/manual.pdf?v=20261225">操作マニュアル（PDF）</a>をご確認ください。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-head"><h2>アプリでできること</h2></div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <a class="feature-thumb has-image" href="assets/reading-tree.png"><img src="assets/reading-tree.png" loading="lazy" alt="盤面と読み筋ツリーの画面を拡大する"></a>
+            <div class="feature-body"><h3>読み筋をツリーで見る</h3><p>盤面を動かしながら、本線の続きや、途中で別の手を指した場合の分岐を確認できます。</p></div>
+          </article>
+          <article class="feature-card">
+            <a class="feature-thumb has-image" href="assets/rating.png"><img src="assets/rating.png" loading="lazy" alt="4つの評価項目が並んだ入力画面を拡大する"></a>
+            <div class="feature-body"><h3>読み筋をその場で評価する</h3><p>読み筋全体、打ち切り位置、分岐箇所、指し手自体をそれぞれ5段階で評価します。気になった手は複数選んで記録できます。</p></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-thumb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
+              <a class="btn btn-outline" href="assets/manual.pdf?v=20261225">保存手順を見る（PDF）</a>
+            </div>
+            <div class="feature-body"><h3>評価した読み筋を保存する</h3><p>評価の入力後、元の棋譜・読み筋・評価をまとめて1件のJSONファイルに書き出せます。</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="steps" class="section">
+      <div class="container">
+        <div class="section-head"><h2>使い方</h2><p>まずは自分の棋譜で試してみましょう。</p></div>
+        <div class="features-grid">
+          <article class="step-card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>アプリを起動する</h3>
+            <p>Windows版またはMac版のZIPをダウンロードし、展開して起動します。</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>棋譜を開く</h3>
+            <p>「棋譜を開く」からKIF・CSAファイルを選ぶか、コピーした棋譜テキストを貼り付けます。</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>気になる局面を振り返る</h3>
+            <p>局面を選んで「最善手の狙いを見る」を押すと、その後の指し手や分岐をたどれます。</p>
+          </article>
+        </div>
+        <div class="guide-links">
+          <a class="btn btn-outline" href="assets/manual.pdf?v=20261225" download="操作マニュアル.pdf">操作マニュアル（PDF）</a>
         </div>
       </div>
     </section>
@@ -1328,16 +1320,18 @@ a:hover {
       <div class="container">
         <div class="survey-card">
           <div class="survey-content">
-            <h2>評価アンケート（Googleフォーム）</h2>
-            <p>青方式とオレンジ方式を使った感想と、アプリで保存した評価済みのJSON計8件を提出します。参加は任意です。</p>
-            <ul class="survey-checklist">
-              <li>回答締切は<strong>2027年1月10日 23:59（日本時間）</strong>です。</li>
-              <li>回答を完了された方にAmazonギフト券500円分をお送りします。</li>
-            </ul>
+            <h2>使ってみた感想を聞かせてください</h2>
+            <p>青方式とオレンジ方式を見比べて、読み筋の終わり方や別の手を見られる場所について、感じたことをお聞かせください。アンケートへの参加は任意です。</p>
+            <p>回答される方は「アンケートの回答方法」をご覧ください。アプリで評価した読み筋を1件ずつ保存し、計8件のJSONファイルをGoogleフォームに添付します。回答はお一人1回です。</p>
+            <div class="survey-actions">
+              <a class="btn btn-crimson" href="https://forms.gle/AgNeM4B78QKyaeKe7">アンケートに回答する</a>
+              <a class="btn btn-outline" href="assets/quick-start.pdf?v=20261225" download="アンケートの回答方法.pdf">アンケートの回答方法（PDF）</a>
+            </div>
+            <p style="margin: 16px 0 0">アプリへのご意見やお気づきの点は、<a href="mailto:itolab_shogi_ex@googlegroups.com">メール</a>でもお寄せください。</p>
           </div>
           <div class="survey-summary">
-            <strong>回答受付は準備中です</strong>
-            <p>受付開始後に、ここに回答用リンクを掲載します。</p>
+            <strong>公開記念アンケート</strong>
+            <p>2027年1月14日23:59（日本時間）までに回答を完了された方に、先着30名までAmazonギフト券500円分をお送りします。</p>
           </div>
         </div>
       </div>
@@ -1350,7 +1344,7 @@ a:hover {
           <details class="faq-item">
             <summary>ZIPをダウンロードしたあと、どのファイルを開けばいいですか？</summary>
             <div class="faq-answer">
-              <p>Windowsでは、ZIPを展開して <code>ShogiPV-Setup-Windows-Trial.exe</code> を実行してください。Macでは、ZIPを展開し、同梱の案内に沿って <code>ShogiPV.app</code> を開いてください。起動時に警告が出た場合は、<a href="assets/manual.pdf">操作マニュアル（PDF）</a>をご確認ください。</p>
+              <p>Windowsでは、ZIPを展開して <code>ShogiPV-Setup-Windows-Trial.exe</code> を実行してください。Macでは、ZIPを展開し、同梱の案内に沿って <code>ShogiPV.app</code> を開いてください。起動時に警告が出た場合は、<a href="assets/manual.pdf?v=20261225">操作マニュアル（PDF）</a>をご確認ください。</p>
             </div>
           </details>
           <details class="faq-item">
