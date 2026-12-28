@@ -558,6 +558,8 @@ a:hover {
 }
 
 .feature-thumb {
+  flex: 0 0 auto;
+  min-height: 0;
   aspect-ratio: 16 / 10;
   background: var(--bg-subtle);
   border-bottom: 1px solid var(--border-color);
@@ -573,10 +575,13 @@ a:hover {
 }
 
 .feature-thumb.has-image {
+  position: relative;
   padding: 0;
 }
 
 .feature-thumb img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1286,7 +1291,7 @@ a.survey-promo-title:hover { color: var(--accent-crimson-hover); }
           <article class="dl-card">
             <div class="dl-card-head"><div class="dl-os"><h3>Windows版</h3></div><span class="dl-badge">ZIP形式</span></div>
             <ul class="dl-meta">
-              <li><strong>ShogiPV-Windows-v0.2.8-distribution.zip</strong>（約408 MB）</li>
+              <li><strong>ShogiPV-Windows-v0.2.8-distribution.zip</strong>（389 MB）</li>
               <li>64ビットWindows、AVX2対応CPU、Microsoft Edge WebView2が必要です。</li>
             </ul>
             <p class="dl-note">ZIPを展開し、<code>ShogiPV-Setup-Windows-Trial.exe</code> を実行してください。説明資料も同梱しています。</p>
@@ -1296,7 +1301,7 @@ a.survey-promo-title:hover { color: var(--accent-crimson-hover); }
           <article class="dl-card">
             <div class="dl-card-head"><div class="dl-os"><h3>Mac版</h3></div><span class="dl-badge">ZIP形式</span></div>
             <ul class="dl-meta">
-              <li><strong>ShogiPV-v0.2.8-macOS-arm64-distribution.zip</strong>（約299 MB）</li>
+              <li><strong>ShogiPV-v0.2.8-macOS-arm64-distribution.zip</strong>（285 MB）</li>
               <li>Apple Silicon搭載のMac向け。macOS 26.0を対象にビルドし、macOS 27.2.1で動作を確認しています。</li>
               <li id="mac-validation-status">macOS 26系での動作と、ダウンロード後の初回起動は未確認です。</li>
             </ul>
@@ -1322,7 +1327,7 @@ a.survey-promo-title:hover { color: var(--accent-crimson-hover); }
           </article>
           <article class="feature-card">
             <a class="feature-thumb has-image" href="assets/rating.png"><img src="assets/rating.png" loading="lazy" alt="4つの評価項目が並んだ入力画面を拡大する"></a>
-            <div class="feature-body"><h3>読み筋をその場で評価する</h3><p>読み筋全体、打ち切り位置、分岐箇所、指し手自体をそれぞれ5段階で評価します。気になった手は複数選んで記録できます。</p></div>
+            <div class="feature-body"><h3>読み筋をその場で評価する</h3><p>読み筋全体・本線の終わり方・分岐の位置・指し手そのものを、それぞれ5段階で評価します。気になった手は複数選んで記録できます。</p></div>
           </article>
           <article class="feature-card">
             <div class="feature-thumb">
@@ -1377,7 +1382,7 @@ a.survey-promo-title:hover { color: var(--accent-crimson-hover); }
         <div class="survey-card">
           <div class="survey-content">
             <h2>使ってみた感想を聞かせてください</h2>
-            <p>青方式とオレンジ方式を見比べて、読み筋の終わり方や別の手を見られる場所について、感じたことをお聞かせください。アンケートへの参加は任意です。</p>
+            <p>アプリには、読み筋の見せ方が異なる「青方式」と「オレンジ方式」があります。両方式を見比べて、読み筋の終わり方や別の手を見られる場所について、感じたことをお聞かせください。アンケートへの参加は任意です。</p>
             <p>回答される方は「アンケートの回答方法」をご覧ください。アプリで評価した読み筋を1件ずつ保存し、計8件のJSONファイルをGoogleフォームに添付します。回答はお一人1回です。</p>
             <div class="survey-actions">
               <a class="btn btn-crimson" href="https://forms.gle/TNj6YUEP9qkyLqWS7">アンケートに回答する</a>
