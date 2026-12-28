@@ -1142,7 +1142,7 @@ a:hover {
   padding: clamp(16px, 3vw, 26px);
   color: var(--text-main);
 }
-.hero-survey-promo { margin: 0 0 18px; }
+
 .survey-promo-title {
   display: block;
   color: var(--accent-crimson);
@@ -1161,6 +1161,31 @@ a.survey-promo-title:hover { color: var(--accent-crimson-hover); }
   line-height: 1.4;
 }
 .survey-reward .reward-value { font-size: 1.2em; }
+.hero-notice-container { margin-top: 28px; }
+.hero-survey-promo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  row-gap: 6px;
+  padding: 11px 18px;
+}
+.hero-survey-promo .survey-promo-title { font-size: 1rem; }
+.hero-survey-promo .survey-reward {
+  margin: 0;
+  font-size: clamp(1.05rem, 2vw, 1.38rem);
+}
+.hero-survey-promo .reward-action { white-space: nowrap; }
+.hero-survey-promo .survey-promo-terms {
+  margin: 0 0 0 auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+@media (max-width: 680px) {
+  .hero-notice-container { margin-top: 18px; }
+  .hero-survey-promo { align-items: flex-start; flex-direction: column; }
+  .hero-survey-promo .survey-promo-terms { margin-inline-start: 0; }
+}
 @media (max-width: 380px) {
   .brand-mark { width: 26px; height: 26px; }
   .brand-title { font-size: 0.86rem; }
@@ -1230,11 +1255,6 @@ a.survey-promo-title:hover { color: var(--accent-crimson-hover); }
             <a href="#download" class="btn btn-primary btn-lg">アプリをダウンロード</a>
             <a href="#steps" class="btn btn-outline btn-lg">使い方を見る</a>
           </div>
-          <div class="survey-promo hero-survey-promo">
-            <a class="survey-promo-title" href="#survey">公開記念アンケート</a>
-            <p class="survey-reward">Amazonギフト券<span class="reward-value">500円分</span>をお送りします！</p>
-            <p><strong>1月14日まで</strong>に回答を完了した方のうち、<strong>先着30名</strong>が対象です。</p>
-          </div>
           <div class="mobile-helper">アプリはパソコン用です。スマートフォンからはこのページのURLをパソコンに共有してください。</div>
         </div>
         <div>
@@ -1249,6 +1269,13 @@ a.survey-promo-title:hover { color: var(--accent-crimson-hover); }
           </div>
           <p class="mock-caption">画像を選ぶと読み筋画面を拡大できます。</p>
         </div>
+      </div>
+      <div class="container hero-notice-container">
+        <aside class="survey-promo hero-survey-promo" aria-label="公開記念アンケートのお知らせ">
+          <a class="survey-promo-title" href="#survey">公開記念アンケート</a>
+          <p class="survey-reward">Amazonギフト券<span class="reward-value">500円分</span><span class="reward-action">をお送りします！</span></p>
+          <p class="survey-promo-terms"><strong>1月14日まで</strong>に回答を完了した方のうち、<strong>先着30名</strong>が対象です。</p>
+        </aside>
       </div>
     </section>
 
