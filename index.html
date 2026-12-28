@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>読み筋 棋譜検討室（無料・Windows版配布中）｜将棋AIの狙いを読み筋で示すアプリ</title>
-  <meta name="description" content="将棋AIが選んだ一手の狙いを読み筋で示す無料デスクトップアプリ（Windows版配布中・登録不要）。電気通信大学 伊藤毅志研究室による研究・公開記念アンケート実施中。"/>
+  <title>読み筋 棋譜検討室（無料・Windows版／Mac検証版）｜将棋AIの狙いを読み筋で示すアプリ</title>
+  <meta name="description" content="将棋AIが選んだ一手の狙いを読み筋で示す無料デスクトップアプリ（Windows版・Mac検証版・登録不要）。電気通信大学 伊藤毅志研究室による研究・公開記念アンケート実施中。"/>
   <link rel="canonical" href="https://kikkawa-chomu.github.io/shogi-ai-assist-site/" />
   <meta property="og:type" content="website">
   <meta property="og:title" content="将棋AIアシストシステム｜読み筋 棋譜検討室">
-  <meta property="og:description" content="「読み筋 棋譜検討室」は、将棋AIが選んだ一手の狙いを、本線と分岐で確かめられる無料アプリです。Windows版を無料でダウンロードできます。Mac版の配布は一時停止しています。">
+  <meta property="og:description" content="「読み筋 棋譜検討室」は、将棋AIが選んだ一手の狙いを、本線と分岐で確かめられる無料アプリです。Windows版とMacの初回起動検証版を無料でダウンロードできます。">
   <meta property="og:url" content="https://kikkawa-chomu.github.io/shogi-ai-assist-site/">
   <meta property="og:image" content="https://kikkawa-chomu.github.io/shogi-ai-assist-site/assets/reading-tree.png">
   <meta property="og:image:alt" content="読み筋 棋譜検討室の盤面と読み筋ツリー">
@@ -19,7 +19,7 @@
     "@type": "SoftwareApplication",
     "name": "読み筋 棋譜検討室",
     "alternateName": "将棋AIアシストシステム",
-    "operatingSystem": "Windows",
+    "operatingSystem": "Windows, macOS (Apple Silicon)",
     "applicationCategory": "GameApplication",
     "description": "将棋AIが選んだ一手の狙いを読み筋で示す無料の棋譜検討デスクトップアプリ。",
     "offers": {
@@ -1311,7 +1311,7 @@ a.survey-promo-title:hover { color: var(--accent-crimson-hover); }
           <div class="meta-pills">
             <span class="pill">アプリは登録不要</span>
             <span class="pill">Windows版 配布中</span>
-            <span class="pill">Mac版 配布中</span>
+            <span class="pill">Mac検証版 配布中</span>
           </div>
           <div class="hero-actions">
             <a href="#download" class="btn btn-primary btn-lg">アプリをダウンロード</a>
@@ -1356,22 +1356,23 @@ a.survey-promo-title:hover { color: var(--accent-crimson-hover); }
             <p class="dl-release"><a href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/tag/v0.2.8">Releaseの詳細を見る</a></p>
           </article>
           <article class="dl-card">
-            <div class="dl-card-head"><div class="dl-os"><h3>Mac版</h3></div><span class="dl-badge">ZIP形式</span></div>
+            <div class="dl-card-head"><div class="dl-os"><h3>Mac版</h3></div><span class="dl-badge">初回起動検証版</span></div>
             <ul class="dl-meta">
-              <li><strong>ShogiPV-v0.2.8-macOS-arm64-distribution.zip</strong>（285 MB）</li>
-              <li>Apple Silicon搭載のMac向け。macOS 26.0を対象にビルドし、macOS 27.2.1で動作を確認しています。</li>
+              <li><strong>ShogiPV-v0.2.8-macOS-arm64-first-launch-test.zip</strong></li>
+              <li>Apple Silicon向け。M1 Pro／macOS 27.2.1でダウンロード後の初回起動を確認しました。</li>
+              <li id="mac-validation-status">初回にShogiPVの起動許可が必要になる場合があります。M5／macOS 27.3は未確認です。</li>
             </ul>
-            <p class="dl-note">ZIPを展開し、同梱の案内に沿って <code>ShogiPV.app</code> を開いてください。説明資料も同梱しています。</p>
-            <a class="btn btn-primary btn-full btn-lg" href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/ShogiPV-v0.2.8-macOS-arm64-first-launch-test.zip" aria-describedby="mac-validation-status">Mac版（ZIP）をダウンロード</a>
+            <p class="dl-note">ZIPを展開し、操作マニュアルに沿って <code>ShogiPV.app</code> を開いてください。</p>
+            <a class="btn btn-primary btn-full btn-lg" href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/ShogiPV-v0.2.8-macOS-arm64-first-launch-test.zip" aria-describedby="mac-validation-status">Mac検証版（ZIP）をダウンロード</a>
             <div class="dl-links">
               <p class="dl-release"><a href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/tag/v0.2.8">Releaseの詳細を見る</a></p>
-              <p class="dl-release dl-help-link"><a href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/ShogiPV-v0.2.8-macOS-first-launch-guide-ja.html">⚠ Mac版の起動ができない方へ</a></p>
+              <p class="dl-release dl-help-link"><a href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/ShogiPV-v0.2.8-macOS-first-launch-guide-ja.html">Mac検証版の初回起動ガイド（HTML）</a></p>
             </div>
           </article>
         </div>
         <div class="warning-guide">
           <h3>インストールや起動で困ったとき</h3>
-          <p>インストール手順、初回起動時の警告、棋譜の読み込み方は<a href="assets/manual.pdf?v=20261225-2">操作マニュアル（PDF）</a>をご確認ください。</p>
+          <p>WindowsのSmartScreen警告、Mac検証版の初回起動、棋譜の読み込み方は<a href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/manual-v028-first-launch-ja.pdf">操作マニュアル（PDF）</a>をご確認ください。</p>
         </div>
       </div>
     </section>
@@ -1391,7 +1392,7 @@ a.survey-promo-title:hover { color: var(--accent-crimson-hover); }
           <article class="feature-card">
             <div class="feature-thumb">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
-              <a class="btn btn-outline" href="assets/manual.pdf?v=20261225-2">保存手順を見る（PDF）</a>
+              <a class="btn btn-outline" href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/manual-v028-first-launch-ja.pdf">保存手順を見る（PDF）</a>
             </div>
             <div class="feature-body"><h3>評価した読み筋を保存する</h3><p>評価の入力後、元の棋譜・読み筋・評価をまとめて1件のJSONファイルに書き出せます。</p></div>
           </article>
@@ -1406,7 +1407,7 @@ a.survey-promo-title:hover { color: var(--accent-crimson-hover); }
           <article class="step-card">
             <span class="step-num" aria-hidden="true">1</span>
             <h3>アプリを起動する</h3>
-            <p>Windows版のZIPをダウンロードし、展開して起動します。</p>
+            <p>Windows版またはMac検証版のZIPをダウンロードし、操作マニュアルに沿って起動します。</p>
           </article>
           <article class="step-card">
             <span class="step-num" aria-hidden="true">2</span>
@@ -1420,7 +1421,7 @@ a.survey-promo-title:hover { color: var(--accent-crimson-hover); }
           </article>
         </div>
         <div class="guide-links">
-          <a class="btn btn-outline" href="assets/manual.pdf?v=20261225-2" download="操作マニュアル.pdf">操作マニュアル（PDF）</a>
+          <a class="btn btn-outline" href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/manual-v028-first-launch-ja.pdf" download="操作マニュアル.pdf">操作マニュアル（PDF）</a>
         </div>
       </div>
     </section>
@@ -1465,7 +1466,7 @@ a.survey-promo-title:hover { color: var(--accent-crimson-hover); }
           <details class="faq-item">
             <summary>ZIPをダウンロードしたあと、どのファイルを開けばいいですか？</summary>
             <div class="faq-answer">
-              <p>Windowsでは、ZIPを展開して <code>ShogiPV-Setup-Windows-Trial.exe</code> を実行してください。Mac版は、初回起動時の警告を確認するため配布を一時停止しています。起動時に警告が出た場合は、<a href="assets/manual.pdf?v=20261225-2">操作マニュアル（PDF）</a>をご確認ください。</p>
+              <p>Windowsでは、ZIPを展開して <code>ShogiPV-Setup-Windows-Trial.exe</code> を実行してください。Macでは、検証版のZIPを展開し、<code>ShogiPV.app</code> を「アプリケーション」に移して開いてください。起動時に警告が出た場合は、<a href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/manual-v028-first-launch-ja.pdf">操作マニュアル（PDF）</a>をご確認ください。</p>
             </div>
           </details>
           <details class="faq-item">
