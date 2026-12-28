@@ -2,7 +2,7 @@
 window.SITE_CONFIG = {
   downloads: {
     windows: 'https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/ShogiPV-Windows-v0.2.8.zip',
-    mac: null,
+    mac: 'https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/ShogiPV-v0.2.8-macOS-arm64-first-launch-test.zip',
   },
   survey: {
     url: null,
