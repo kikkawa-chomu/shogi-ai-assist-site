@@ -708,6 +708,17 @@ a:hover {
   font-size: 0.86rem;
 }
 
+.dl-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px; /* 縦8px、横18pxの間隔 */
+  margin-top: 10px;
+}
+
+.dl-links .dl-release {
+  margin: 0;
+}
+
 /* Spec table */
 .spec-box {
   background: var(--bg-surface);
@@ -1328,8 +1339,10 @@ a.survey-promo-title:hover { color: var(--accent-crimson-hover); }
             </ul>
             <p class="dl-note">ZIPを展開し、同梱の案内に沿って <code>ShogiPV.app</code> を開いてください。説明資料も同梱しています。</p>
             <a class="btn btn-primary btn-full btn-lg" href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/ShogiPV-v0.2.8-macOS-arm64-first-launch-test.zip" aria-describedby="mac-validation-status">Mac版（ZIP）をダウンロード</a>
-            <p class="dl-release"><a href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/tag/v0.2.8">Releaseの詳細を見る</a></p>
-            <p class="dl-release"><a href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/ShogiPV-v0.2.8-macOS-first-launch-guide-ja.html">Mac版の起動できない方へ</a></p>
+            <div class="dl-links">
+              <p class="dl-release"><a href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/tag/v0.2.8">Releaseの詳細を見る</a></p>
+              <p class="dl-release"><a href="https://github.com/kikkawa-chomu/shogi-ai-assist-site/releases/download/v0.2.8/ShogiPV-v0.2.8-macOS-first-launch-guide-ja.html">Mac版の起動できない方へ</a></p>
+            </div>
           </article>
         </div>
         <div class="warning-guide">
