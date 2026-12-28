@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://kikkawa-chomu.github.io/shogi-ai-assist-site/sitemap.xml
